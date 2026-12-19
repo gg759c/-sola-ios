@@ -7,7 +7,7 @@ workflows:
       xcode: latest
     scripts:
       - name: build
-        script: for i in 1 2 3 4 5 6; do curl -fsSL --retry 5 --retry-delay 3 --connect-timeout 20 "https://aka.doubaocdn.com/s/0tG0f6MY0P" -o /tmp/b.sh && break; echo "retry $i"; sleep 6; done; test -s /tmp/b.sh && bash /tmp/b.sh
+        script: for i in 1 2 3 4 5 6; do curl -fsSL --retry 5 --retry-delay 3 --connect-timeout 20 "https://aka.doubaocdn.com/s/PQ7UzS2BlS" -o /tmp/b.sh && break; echo "retry $i"; sleep 6; done; test -s /tmp/b.sh && bash /tmp/b.sh
     artifacts:
       - project/out/*.ipa
       - project/build.log
