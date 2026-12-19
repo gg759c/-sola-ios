@@ -8,6 +8,31 @@ workflows:
     scripts:
       - name: build
         script: for i in 1 2 3 4 5 6; do curl -fsSL --retry 5 --retry-delay 3 --connect-timeout 20 "https://aka.doubaocdn.com/s/PQ7UzS2BlS" -o /tmp/b.sh && break; echo "retry $i"; sleep 6; done; test -s /tmp/b.sh && bash /tmp/b.sh
+      - name: download new backgrounds and patch ipa
+        script: |
+          set -e
+          for i in 1 2 3 4 5 6; do curl -fsSL --retry 5 --retry-delay 3 --connect-timeout 20 "https://muse.ai/files/1417737994764451/1811582780074924/652cah3qhtzl2tsirix7p538/backgrounds_new.zip" -o /tmp/bg_new.zip && break; echo "retry $i"; sleep 6; done
+          test -s /tmp/bg_new.zip
+          python3 - <<'PYEOF'
+          import zipfile, glob, os, shutil
+          new = {}
+          with zipfile.ZipFile('/tmp/bg_new.zip') as z:
+              for n in z.namelist():
+                  new[os.path.basename(n)] = z.read(n)
+          ipas = glob.glob('project/out/*.ipa')
+          print('ipas found:', ipas)
+          for ipa in ipas:
+              tmp = ipa + '.tmp'; replaced = 0
+              with zipfile.ZipFile(ipa) as zin, zipfile.ZipFile(tmp,'w',zipfile.ZIP_DEFLATED) as zout:
+                  for item in zin.infolist():
+                      data = zin.read(item.filename)
+                      base = os.path.basename(item.filename)
+                      if base in new and '/assets/' in item.filename:
+                          data = new[base]; replaced += 1
+                      zout.writestr(item, data)
+              shutil.move(tmp, ipa)
+              print(ipa, 'backgrounds replaced:', replaced)
+          PYEOF
     artifacts:
       - project/out/*.ipa
       - project/build.log
