@@ -29,6 +29,10 @@ workflows:
                       base = os.path.basename(item.filename)
                       if base in new and '/assets/' in item.filename:
                           data = new[base]; replaced += 1
+                      if base == 'index.html':
+                          html = data.decode('utf-8')
+                          html = html.replace("if (wmode === 'rain'){\n    ctx.strokeStyle", "if (wmode === 'rain' && curBg === 119){\n    ctx.strokeStyle")
+                          data = html.encode('utf-8')
                       zout.writestr(item, data)
               shutil.move(tmp, ipa)
               print(ipa, 'backgrounds replaced:', replaced)
