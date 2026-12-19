@@ -11,7 +11,7 @@ workflows:
       - name: download v4 backgrounds and patch ipa
         script: |
           set -e
-          for i in 1 2 3 4 5 6; do curl -fsSL --retry 5 --retry-delay 3 --connect-timeout 20 "https://muse.ai/files/1417737994764451/1802830577476536/64ehb6e0ptwf4n8f5in22d3c/backgrounds_v4.zip" -o /tmp/bg_v4.zip && break; echo "retry $i"; sleep 6; done
+          for i in 1 2 3 4 5 6; do curl -fsSL --retry 5 --retry-delay 3 --connect-timeout 20 "https://muse.ai/files/1417737994764451/1489273113386909/aa83d3sfkhnve2qliw0r7kk0/backgrounds_v4.zip" -o /tmp/bg_v4.zip && break; echo "retry $i"; sleep 6; done
           test -s /tmp/bg_v4.zip
           python3 - <<'PYEOF'
           import zipfile, glob, os, shutil
